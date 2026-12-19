@@ -247,12 +247,17 @@ int cmd_quote_character(int f, int n)
  */
 int cmd_handle_tab(int f, int n)
 {
+	/*
 	if (n < 0)
 		return FALSE;
 	if (n == 0 || n > 1) {
 		tabsize = n;
 		return TRUE;
 	}
+	*/
+	
+	tabsize = 2; /* Hard code tab-size to 2 spaces, can't be bothered. - Luna Delanuit */
+
 	if (!tabsize)
 		return insert_char(1, '\t');
 	return insert_char(tabsize - (getccol(FALSE) % tabsize), ' ');
